@@ -3,7 +3,7 @@ name: iOS check
 on: [push, workflow_dispatch]
 jobs:
   ios:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
