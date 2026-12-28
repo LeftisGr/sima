@@ -1,6 +1,9 @@
 # Runs the shared SIMA core tests (wire format, signatures, beacon, relay) on Linux. Quick and always available.
 name: Core on Linux
-on: [push, workflow_dispatch]
+on:
+  push:
+    paths: [ios/SimaCore/**, docs/vectors.json, .github/workflows/core-linux.yml]
+  workflow_dispatch:
 jobs:
   core:
     runs-on: ubuntu-latest

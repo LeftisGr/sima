@@ -1,6 +1,10 @@
 # Compiles the iPhone code and runs its tests on GitHub's Macs. Does not sign or publish anything.
 name: iOS check
-on: [push, workflow_dispatch]
+on:
+  push:
+    paths: [ios/**, .github/workflows/ios.yml]
+  workflow_dispatch:
+concurrency: { group: ios-check, cancel-in-progress: true }
 jobs:
   ios:
     runs-on: macos-15-intel
