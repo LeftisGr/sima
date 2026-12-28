@@ -42,7 +42,7 @@ struct SimaApp: App {
     var body: some Scene {
         WindowGroup {
             Root().environmentObject(engine).environmentObject(delegate)
-                .onChange(of: phase) { p in if p == .active { engine.pulse(); engine.lookAround() } }
+                .onChange(of: phase) { _, p in if p == .active { engine.pulse(); engine.lookAround() } }
         }
     }
 }
@@ -75,7 +75,7 @@ struct Root: View {
                     }
             }
             .tint(Palette.ink)
-            .onChange(of: delegate.opened) { id in
+            .onChange(of: delegate.opened) { _, id in
                 if let id { path = [.incident(id)]; delegate.opened = nil }
             }
         }

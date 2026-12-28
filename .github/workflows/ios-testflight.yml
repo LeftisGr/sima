@@ -6,7 +6,7 @@ name: iOS to TestFlight
 on: workflow_dispatch
 jobs:
   upload:
-    runs-on: macos-15
+    runs-on: macos-15-intel   # the Apple-silicon queue was too long on 28 Dec 2026; Intel images go away in 2027
     steps:
       - uses: actions/checkout@v4
       - name: Core tests first
