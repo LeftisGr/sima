@@ -1,0 +1,53 @@
+# Builds, signs and uploads SIMA to TestFlight from GitHub's Macs, so no Mac of our own is needed.
+# Runs only by hand (Actions -> "iOS to TestFlight" -> Run workflow). Needs four repository secrets, see ios/APP_STORE.md:
+#   ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (the .p8 file's text), DEVELOPMENT_TEAM.
+# Apple then processes the build; testers get it in the TestFlight app. Nothing reaches the App Store from here.
+name: iOS to TestFlight
+on: workflow_dispatch
+jobs:
+  upload:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Core tests first
+        run: cd ios/SimaCore && swift test
+      - name: Project
+        run: brew install xcodegen && cd ios && xcodegen generate
+      - name: Key for App Store Connect
+        env: { ASC_KEY_P8: "${{ secrets.ASC_KEY_P8 }}" }
+        run: |
+          mkdir -p ~/.appstoreconnect
+          printf '%s' "$ASC_KEY_P8" > ~/.appstoreconnect/key.p8
+      - name: Archive, signed by Apple's cloud signing
+        run: |
+          cd ios
+          xcodebuild -project Sima.xcodeproj -scheme Sima -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath build/Sima.xcarchive archive \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath ~/.appstoreconnect/key.p8 \
+            -authenticationKeyID "${{ secrets.ASC_KEY_ID }}" \
+            -authenticationKeyIssuerID "${{ secrets.ASC_ISSUER_ID }}" \
+            DEVELOPMENT_TEAM="${{ secrets.DEVELOPMENT_TEAM }}" \
+            CURRENT_PROJECT_VERSION="${{ github.run_number }}"
+      - name: Upload to TestFlight
+        run: |
+          cd ios
+          cat > build/export.plist <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>teamID</key><string>${{ secrets.DEVELOPMENT_TEAM }}</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath build/Sima.xcarchive -exportOptionsPlist build/export.plist \
+            -exportPath build/export -allowProvisioningUpdates \
+            -authenticationKeyPath ~/.appstoreconnect/key.p8 \
+            -authenticationKeyID "${{ secrets.ASC_KEY_ID }}" \
+            -authenticationKeyIssuerID "${{ secrets.ASC_ISSUER_ID }}"
+      - name: Remove the key
+        if: always()
+        run: rm -f ~/.appstoreconnect/key.p8

@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIMA · Βοήθεια από κινητό σε κινητό, και χωρίς δίκτυο</title>
+<meta name="description" content="Δωρεάν εφαρμογή για Android: ζητάς βοήθεια από τα κινητά γύρω σου με Bluetooth, ακόμα και όταν δεν έχει δίκτυο κινητής ή ίντερνετ. Χωρίς λογαριασμό, χωρίς διαφημίσεις.">
+<base href="/sima/">
+<link rel="canonical" href="https://blacktree.app/sima">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/mark-180.png">
+<meta property="og:title" content="SIMA · Βοήθεια από κινητό σε κινητό">
+<meta property="og:description" content="Όταν πέφτει το δίκτυο, τα κινητά της γειτονιάς γίνονται το δίκτυο. Δωρεάν, χωρίς λογαριασμό.">
+<meta property="og:image" content="https://blacktree.app/sima/img/share.png">
+<meta property="og:url" content="https://blacktree.app/sima">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1f3647">
+<style>
+:root{--paper:#f4f2ec;--card:#fff;--ink:#16202a;--ink2:#3c4852;--soft:#5d6873;--line:#dcd8ce;--navy:#1f3647;--navy2:#2b4a60;--red:#c62828;--red-soft:#fbe9e7;--warn:#fff4e0;--warn-ink:#5a3b10;--on-navy:#fff;--max:1160px}
+@media(prefers-color-scheme:dark){:root{--paper:#11171c;--card:#1a2228;--ink:#ebe8e1;--ink2:#c6ccd1;--soft:#98a3ab;--line:#2e3840;--navy:#dfe8ee;--navy2:#b9c9d4;--red:#ef5350;--red-soft:#3a1d1c;--warn:#33270f;--warn-ink:#f4ddb5;--on-navy:#11202b}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;-webkit-font-smoothing:antialiased}
+body[data-l=el] .en,body[data-l=en] .el{display:none!important}
+a{color:inherit;text-underline-offset:.2em}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(30px,2.2vw + 18px,46px);margin-bottom:18px}
+h3{font-size:21px;line-height:1.25;margin-bottom:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+@media(min-width:760px){.wrap{padding:0 36px}}
+section{padding:72px 0}
+@media(min-width:960px){section{padding:104px 0}}
+.kicker{font-size:14px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+.lead{font-size:clamp(18px,.5vw + 16px,21px);color:var(--ink2);max-width:38rem}
+.muted{color:var(--soft)}
+
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:20px;letter-spacing:.14em}
+.brand img{width:34px;height:34px;border-radius:9px}
+.top nav{display:none;gap:22px;margin-left:auto;font-size:15px;font-weight:550}
+.top nav a{text-decoration:none;color:var(--ink2)}
+.top nav a:hover{color:var(--ink);text-decoration:underline}
+@media(min-width:900px){.top nav{display:flex}}
+.top .side{margin-left:auto;display:flex;gap:10px;align-items:center}
+@media(min-width:900px){.top .side{margin-left:18px}}
+button.lang{font:inherit;font-size:15px;font-weight:600;background:none;border:1.5px solid var(--line);color:inherit;border-radius:999px;padding:8px 16px;min-height:42px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;background:var(--navy);color:var(--on-navy);font:inherit;font-weight:700;font-size:18px;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:var(--navy2)}
+.btn.small{min-height:42px;padding:0 18px;font-size:15px}
+.btn svg{width:22px;height:22px;flex:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.top .btn.small{display:none}
+@media(min-width:520px){.top .btn.small{display:inline-flex}}
+
+.hero{padding:48px 0 64px;overflow:hidden}
+.hero .wrap{display:grid;gap:44px;align-items:center}
+@media(min-width:900px){.hero{padding:72px 0 96px}.hero .wrap{grid-template-columns:1.12fr .88fr;gap:56px}}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.pill{font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;color:var(--ink2)}
+.pill.red{background:var(--red-soft);border-color:transparent;color:var(--red)}
+.hero h1{font-size:clamp(38px,3vw + 20px,62px);letter-spacing:-.035em;line-height:1.02;margin-bottom:22px}
+.hero h1 em{font-style:normal;color:var(--red)}
+.cta{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center;margin-top:30px}
+.meta{margin-top:14px;font-size:15px;color:var(--soft)}
+.phones{position:relative;width:100%;max-width:400px;aspect-ratio:400/640;margin:0 auto}
+.phone{position:absolute;width:60%;aspect-ratio:1080/2400;border-radius:32px;background:#0f1418;padding:8px;box-shadow:0 30px 60px -20px rgba(15,25,35,.45),0 0 0 1px rgba(0,0,0,.06)}
+.phone img{display:block;width:100%;height:100%;border-radius:25px;object-fit:cover}
+.phone.a{left:0;top:0;transform:rotate(-4deg)}
+.phone.b{right:0;bottom:0;transform:rotate(5deg)}
+.wave{position:absolute;left:50%;top:50%;width:300px;height:300px;transform:translate(-50%,-50%);z-index:0;pointer-events:none}
+.phone{z-index:1}
+.wave span{position:absolute;inset:0;border-radius:50%;border:2px solid var(--red);opacity:0;animation:ring 2.6s ease-out infinite}
+.wave span:nth-child(2){animation-delay:.85s}.wave span:nth-child(3){animation-delay:1.7s}
+@keyframes ring{0%{transform:scale(.25);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+@media(prefers-reduced-motion:reduce){.wave span{animation:none;opacity:.35}.wave span:nth-child(2){transform:scale(.8)}.wave span:nth-child(3){transform:scale(1.2)}}
+
+.notice{background:var(--warn);color:var(--warn-ink);border-radius:22px;padding:22px 24px;display:grid;gap:6px}
+.notice strong{font-size:19px}
+
+.steps{list-style:none;padding:0;margin:40px 0 0;display:grid;gap:18px}
+@media(min-width:860px){.steps{grid-template-columns:repeat(3,1fr);gap:22px}}
+.steps li{background:var(--card);border-radius:24px;padding:28px 26px 30px}
+.steps .n{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--navy);color:var(--on-navy);font-weight:800;margin-bottom:18px}
+.steps p{color:var(--ink2)}
+.relay{margin:40px auto 0;display:block;width:100%;max-width:880px;height:auto;color:var(--navy)}
+
+.spot{display:grid;gap:40px;align-items:center}
+@media(min-width:900px){.spot{grid-template-columns:1fr 1fr;gap:64px}}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:500px;margin:0 auto;width:100%}
+.pair .phone{position:static;width:auto;transform:none}
+.pair .phone:nth-child(2){margin-top:48px}
+.ticks{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:16px}
+.ticks li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start}
+.ticks li::before{content:"";width:30px;height:30px;border-radius:50%;background:var(--red-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23c62828' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.ticks b{display:block}
+.ticks span span{color:var(--ink2)}
+
+.grid{display:grid;gap:16px;margin-top:40px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.grid{grid-template-columns:repeat(3,1fr);gap:20px}}
+.card{background:var(--card);border-radius:24px;padding:26px 24px 28px}
+.card .ic{width:46px;height:46px;border-radius:14px;background:var(--paper);display:grid;place-items:center;margin-bottom:16px;color:var(--navy)}
+.card .ic svg{width:26px;height:26px}
+.card p{color:var(--ink2);font-size:17px}
+
+.band{background:var(--navy);color:var(--on-navy);border-radius:32px;padding:40px 26px}
+@media(min-width:760px){.band{padding:56px 52px}}
+.band .lead{color:inherit;opacity:.86}
+.band .kicker{color:inherit;opacity:.75}
+.official{display:grid;gap:14px;margin-top:30px}
+@media(min-width:760px){.official{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1040px){.official{grid-template-columns:repeat(4,1fr)}}
+.official div{border:1px solid color-mix(in srgb,var(--on-navy) 26%,transparent);border-radius:20px;padding:20px}
+.official b{display:block;font-size:19px;margin-bottom:4px}
+.official span{opacity:.82;font-size:16px}
+
+.three{display:grid;gap:28px;margin-top:40px}
+@media(min-width:860px){.three{grid-template-columns:repeat(3,1fr);gap:36px}}
+.three div{border-top:3px solid var(--navy);padding-top:20px}
+.three p{color:var(--ink2)}
+
+.two{display:grid;gap:18px;margin-top:36px}
+@media(min-width:820px){.two{grid-template-columns:1fr 1fr;gap:22px}}
+.two>div{background:var(--card);border-radius:24px;padding:28px 26px}
+.two ul,.two ol{margin:12px 0 0;padding-left:22px;color:var(--ink2)}
+.two li{margin:9px 0}
+.two .no h3{color:var(--red)}
+
+.faq{margin-top:32px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:22px 44px 22px 0;font-weight:650;font-size:19px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:16px;font-size:28px;font-weight:400;color:var(--soft)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 0 22px;color:var(--ink2);max-width:46rem}
+
+.final{text-align:center}
+.final .lead{margin:0 auto}
+.final .cta{justify-content:center}
+
+footer{border-top:1px solid var(--line);padding:36px 0 48px;font-size:15px;color:var(--soft)}
+footer .row{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+footer .row a{color:var(--ink2)}
+footer code{font-size:12px;word-break:break-all}
+footer .fine{margin-top:16px;display:grid;gap:6px}
+</style>
+</head>
+<body data-l="el">
+<header class="top">
+<div class="wrap">
+<a class="brand" href="/sima"><img src="img/mark-180.png" alt="" width="34" height="34">SIMA</a>
+<nav>
+<a href="#how"><span class="el">Πώς δουλεύει</span><span class="en">How it works</span></a>
+<a href="#features"><span class="el">Δυνατότητες</span><span class="en">Features</span></a>
+<a href="#privacy"><span class="el">Απόρρητο</span><span class="en">Privacy</span></a>
+<a href="#faq"><span class="el">Ερωτήσεις</span><span class="en">Questions</span></a>
+</nav>
+<div class="side">
+<button class="lang" id="lang" type="button">English</button>
+<a class="btn small" href="#download"><span class="el">Λήψη</span><span class="en">Download</span></a>
+</div>
+</div>
+</header>
+
+<main>
+<div class="hero">
+<div class="wrap">
+<div>
+<div class="pills">
+<span class="pill red"><span class="el">Δοκιμαστική έκδοση @VERSION@</span><span class="en">Test release @VERSION@</span></span>
+<span class="pill"><span class="el">Δωρεάν</span><span class="en">Free</span></span>
+<span class="pill"><span class="el">Χωρίς λογαριασμό</span><span class="en">No account</span></span>
+<span class="pill"><span class="el">Χωρίς διαφημίσεις</span><span class="en">No ads</span></span>
+</div>
+<h1 class="el">Όταν πέφτει το δίκτυο, τα κινητά της γειτονιάς <em>γίνονται το δίκτυο.</em></h1>
+<h1 class="en">When the network goes down, the phones nearby <em>become the network.</em></h1>
+<p class="lead el">Η SIMA στέλνει ένα σήμα βοήθειας στα κινητά γύρω σου με Bluetooth, χωρίς σήμα κινητής και χωρίς ίντερνετ. Κάθε κινητό το περνά στο επόμενο, ώσπου να το δει κάποιος που μπορεί να βοηθήσει.</p>
+<p class="lead en">SIMA sends a call for help to the phones around you over Bluetooth, with no mobile signal and no internet. Each phone passes it on to the next, until someone who can help sees it.</p>
+<div class="cta" id="download">
+<a class="btn" href="sima.apk" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="el">Κατέβασέ τη για Android</span><span class="en">Download for Android</span></a>
+<a class="btn ghost" href="#how"><span class="el">Πώς δουλεύει</span><span class="en">How it works</span></a>
+</div>
+<p class="meta el">Έκδοση @VERSION@ · @SIZE@ MB · Android 8 και νεότερα · Σύντομα και στο Google Play</p>
+<p class="meta en">Version @VERSION@ · @SIZE@ MB · Android 8 and later · Coming to Google Play</p>
+</div>
+<div class="phones" aria-hidden="true">
+<div class="phone a"><img src="img/01-home.webp" alt="" width="540" height="1200"></div>
+<div class="phone b"><img src="img/05-detail.webp" alt="" width="540" height="1200"></div>
+<div class="wave"><span></span><span></span><span></span></div>
+</div>
+</div>
+</div>
+
+<div class="wrap">
+<div class="notice el" role="note"><strong>Δοκιμαστική έκδοση: μην βασιστείς σε αυτή σε πραγματικό κίνδυνο.</strong>
+<p>Έχει δοκιμαστεί σε εικονικά κινητά. Σε πραγματικό κινητό μόνο μία πρώτη λήψη μέσω Wi-Fi· το Bluetooth ανάμεσα σε πραγματικά κινητά δεν έχει δοκιμαστεί ακόμα. Η SIMA δεν ειδοποιεί το 112 και δεν το αντικαθιστά. Αν κινδυνεύεις, κάλεσε το 112.</p></div>
+<div class="notice en" role="note"><strong>Test release: do not rely on it in a real emergency.</strong>
+<p>It has been tested on emulated phones. On a real phone only one first reception over Wi-Fi; Bluetooth between real phones has not been tested yet. SIMA does not alert 112 and does not replace it. If you are in danger, call 112.</p></div>
+</div>
+
+<section id="how">
+<div class="wrap">
+<p class="kicker"><span class="el">Πώς δουλεύει</span><span class="en">How it works</span></p>
+<h2 class="el">Τρία βήματα, χωρίς κεραίες</h2>
+<h2 class="en">Three steps, no masts needed</h2>
+<p class="lead el">Σε σεισμό, φωτιά ή πλημμύρα το δίκτυο κινητής συχνά πέφτει ή μπουκώνει. Τα κινητά όμως μπορούν ακόμα να μιλήσουν μεταξύ τους.</p>
+<p class="lead en">In an earthquake, fire or flood the mobile network often fails or jams. Phones can still talk to each other.</p>
+<svg class="relay" viewBox="0 0 880 150" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="3 9" stroke-linecap="round" opacity=".55"><path d="M110 82 Q215 22 320 82"/><path d="M370 82 Q475 22 580 82"/><path d="M630 82 Q735 22 790 82"/></g>
+<g fill="currentColor"><rect x="66" y="54" width="44" height="78" rx="9"/><rect x="326" y="54" width="44" height="78" rx="9"/><rect x="586" y="54" width="44" height="78" rx="9"/><rect x="796" y="54" width="44" height="78" rx="9" opacity=".4"/></g>
+<circle cx="88" cy="90" r="10" fill="#c62828"/><circle cx="348" cy="90" r="6" fill="#c62828"/><circle cx="608" cy="90" r="6" fill="#c62828"/><circle cx="818" cy="90" r="6" fill="#c62828" opacity=".7"/>
+</svg>
+<ol class="steps">
+<li><span class="n">1</span><h3 class="el">Κρατάς πατημένο το SOS</h3><h3 class="en">Hold SOS</h3><p class="el">Ή πατάς μία φορά για να πεις τι συμβαίνει: σεισμός, εγκλωβισμός, υγεία. Αν θέλεις, στέλνεται και η θέση σου.</p><p class="en">Or tap once to say what is happening: earthquake, trapped, health. Your location goes with it if you want.</p></li>
+<li><span class="n">2</span><h3 class="el">Περνά από κινητό σε κινητό</h3><h3 class="en">It hops from phone to phone</h3><p class="el">Κάθε κινητό με SIMA που το ακούει το κρατά και το ξαναστέλνει, και με κλειστή οθόνη. Αν υπάρχει κοινό Wi-Fi, πάει και από εκεί.</p><p class="en">Every phone with SIMA that hears it keeps it and sends it on, even with the screen off. On shared Wi-Fi it travels that way too.</p></li>
+<li><span class="n">3</span><h3 class="el">Ένας γείτονας έρχεται</h3><h3 class="en">A neighbour comes</h3><p class="el">Όποιος το λάβει βλέπει τι χρειάζεσαι, πόσο μακριά είσαι και προς τα πού. Οι εθελοντές απαντούν «Έρχομαι» και το βλέπεις.</p><p class="en">Whoever receives it sees what you need, how far away you are and in which direction. Volunteers answer “I am coming” and you see it.</p></li>
+</ol>
+</div>
+</section>
+
+<section style="padding-top:0">
+<div class="wrap spot">
+<div>
+<p class="kicker"><span class="el">Σε πολυκατοικία</span><span class="en">In a block of flats</span></p>
+<h2 class="el">Να σε βρουν, όχι μόνο να σε ακούσουν</h2>
+<h2 class="en">Be found, not just heard</h2>
+<p class="lead el">Ένα σημείο στον χάρτη δεν λέει σε ποιο διαμέρισμα είσαι. Η SIMA βοηθά στα τελευταία μέτρα.</p>
+<p class="lead en">A dot on a map does not say which flat you are in. SIMA helps with the last few metres.</p>
+<ul class="ticks el">
+<li><span><b>Όροφος και άτομα</b><span>Πατάς σε ποιον όροφο είσαι και πόσοι χρειάζεστε βοήθεια. Το βλέπουν όσοι λαμβάνουν το σήμα.</span></span></li>
+<li><span><b>Σφυρίχτρα και φακός</b><span>Το κινητό σου σφυρίζει δυνατά και αναβοσβήνει, για συντρίμμια ή πίσω από πόρτες.</span></span></li>
+<li><span><b>«Ζεστό-κρύο»</b><span>Ο βοηθός βλέπει αν πλησιάζει το κινητό σου, από την ένταση του Bluetooth.</span></span></li>
+</ul>
+<ul class="ticks en">
+<li><span><b>Floor and number of people</b><span>Tap which floor you are on and how many of you need help. Whoever receives the signal sees it.</span></span></li>
+<li><span><b>Whistle and torch</b><span>Your phone beeps loudly and flashes, for rubble or behind doors.</span></span></li>
+<li><span><b>“Hot and cold”</b><span>The helper sees whether they are getting closer to your phone, from the Bluetooth strength.</span></span></li>
+</ul>
+</div>
+<div class="pair" aria-hidden="true">
+<div class="phone"><img src="img/03-active.webp" alt="" width="540" height="1200" loading="lazy"></div>
+<div class="phone"><img src="img/06-find.webp" alt="" width="540" height="1200" loading="lazy"></div>
+</div>
+</div>
+</section>
+
+<section id="features" style="padding-top:0">
+<div class="wrap">
+<p class="kicker"><span class="el">Δυνατότητες</span><span class="en">Features</span></p>
+<h2 class="el">Ό,τι χρειάζεσαι όταν όλα τα άλλα σταματούν</h2>
+<h2 class="en">What you need when everything else stops</h2>
+<div class="grid">
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10-5 5V2l5 5L7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3 class="el">Χωρίς ίντερνετ</h3><h3 class="en">No internet needed</h3><p class="el">Bluetooth από κινητό σε κινητό, και κοινό Wi-Fi όπου υπάρχει. Χωρίς κεραίες κινητής και χωρίς διακομιστή.</p><p class="en">Bluetooth from phone to phone, and shared Wi-Fi where there is one. No mobile masts and no server.</p></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zm0 0v14m6-12v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div><h3 class="el">Χάρτης χωρίς ίντερνετ</h3><h3 class="en">Offline map</h3><p class="el">Όλη η Ελλάδα είναι μέσα στην εφαρμογή. Κατεβάζεις λεπτομερείς δρόμους για την περιοχή σου όσο έχεις σύνδεση.</p><p class="en">All of Greece is inside the app. Download detailed streets for your area while you are online.</p></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.6.9 2.6 2.6 3 5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><h3 class="el">Εθελοντές</h3><h3 class="en">Volunteers</h3><p class="el">Δηλώνεις ότι μπορείς να βοηθήσεις, χωρίς εγγραφή. Βλέπεις και λιγότερο επείγουσες ανάγκες κοντά σου και απαντάς.</p><p class="en">Say you can help, with no sign-up. You also see less urgent needs nearby and can answer.</p></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div><h3 class="el">SMS στους δικούς σου</h3><h3 class="en">SMS to your people</h3><p class="el">Αν υπάρχει έστω λίγο σήμα κινητής, ειδοποιεί τους ανθρώπους που διάλεξες, με τη θέση σου.</p><p class="en">With even a little mobile signal, it texts the people you chose, with your location.</p></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h3l1.5 4.5-2 1.5a11 11 0 0 0 6 6l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A17 17 0 0 1 4.5 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div><h3 class="el">112 με ένα πάτημα</h3><h3 class="en">112 in one tap</h3><p class="el">Κλήση στο 112, ή SMS στο 112 με έτοιμο κείμενο: τι, πού, πότε, όροφος, άτομα. Το στέλνεις πάντα εσύ.</p><p class="en">Call 112, or text 112 with the message ready: what, where, when, floor, people. You always send it yourself.</p></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 7h7M8.5 11h2M13.5 11h2M8.5 14.5h2M13.5 14.5h2M8.5 18h2M13.5 18h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><h3 class="el">Διακριτικό σήμα</h3><h3 class="en">Discreet signal</h3><p class="el">Για προσωπικό κίνδυνο: η εφαρμογή μπορεί να μοιάζει με αριθμομηχανή και να ειδοποιεί αθόρυβα όσους εμπιστεύεσαι. Μόνο αν το ενεργοποιήσεις εσύ.</p><p class="en">For personal danger: the app can look like a calculator and quietly alert the people you trust. Only if you turn it on.</p></div>
+</div>
+</div>
+</section>
+
+<section style="padding-top:0">
+<div class="wrap">
+<div class="band">
+<p class="kicker"><span class="el">Όταν υπάρχει δίκτυο</span><span class="en">When the network is up</span></p>
+<h2 class="el">Πρώτα το 112. Η SIMA είναι για όταν δεν γίνεται.</h2>
+<h2 class="en">112 first. SIMA is for when that fails.</h2>
+<p class="lead el">Η SIMA δεν ειδοποιεί καμία υπηρεσία μόνη της. Όταν έχεις γραμμή, οι επίσημοι τρόποι φτάνουν σε όσους μπορούν να στείλουν βοήθεια.</p>
+<p class="lead en">SIMA does not alert any service by itself. When you have a line, the official ways reach the people who can send help.</p>
+<div class="official el">
+<div><b>Κλήση 112</b><span>Δωρεάν, από κάθε κινητό, σε όλη την Ευρώπη.</span></div>
+<div><b>SMS στο 112</b><span>Αν δεν μπορείς να μιλήσεις. Το 112 εντοπίζει και τη θέση σου.</span></div>
+<div><b>Εφαρμογή του 112</b><span>Η νέα επίσημη εφαρμογή που ανακοινώθηκε, με «σιωπηλό» κουμπί.</span></div>
+<div><b>Panic Button</b><span>Της Ελληνικής Αστυνομίας, για θύματα ενδοοικογενειακής βίας.</span></div>
+</div>
+<div class="official en">
+<div><b>Call 112</b><span>Free, from any phone, across Europe.</span></div>
+<div><b>Text 112</b><span>If you cannot speak. 112 also locates you.</span></div>
+<div><b>The 112 app</b><span>The new official app that was announced, with a “silent” button.</span></div>
+<div><b>Panic Button</b><span>From the Hellenic Police, for victims of domestic violence.</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="privacy" style="padding-top:0">
+<div class="wrap">
+<p class="kicker"><span class="el">Απόρρητο</span><span class="en">Privacy</span></p>
+<h2 class="el">Τίποτα δεν περνά από εμάς</h2>
+<h2 class="en">Nothing goes through us</h2>
+<div class="three el">
+<div><h3>Χωρίς διακομιστή</h3><p>Δεν υπάρχει λογαριασμός, εγγραφή ή στατιστικά. Ό,τι γράφεις μένει κρυπτογραφημένο στο κινητό σου.</p></div>
+<div><h3>Νέο κλειδί σε κάθε σήμα</h3><p>Κάθε σήμα υπογράφεται με κλειδί μιας χρήσης. Δεν κουβαλά όνομα, τηλέφωνο ή μόνιμο αναγνωριστικό του κινητού σου.</p></div>
+<div><h3>Εσύ αποφασίζεις τι στέλνεις</h3><p>Ακριβή θέση, μόνο την ευρύτερη περιοχή ή καθόλου. Σε προσωπικό κίνδυνο ο λόγος δεν φεύγει ποτέ από το κινητό σου.</p></div>
+</div>
+<div class="three en">
+<div><h3>No server</h3><p>No account, no sign-up, no analytics. What you enter stays encrypted on your phone.</p></div>
+<div><h3>A new key for every signal</h3><p>Each signal is signed with a one-time key. It carries no name, phone number or permanent identifier of your phone.</p></div>
+<div><h3>You decide what is sent</h3><p>Exact location, only the wider area, or none. In personal danger the reason never leaves your phone.</p></div>
+</div>
+<p class="muted el" style="margin-top:28px">Ένα σήμα βοήθειας το βλέπει κάθε κινητό με SIMA που το λαμβάνει. Για να κατεβάσεις την εφαρμογή ή έναν χάρτη, και για να δει αν βγήκε νεότερη έκδοση, το κινητό σου συνδέεται σε αυτόν τον ιστότοπο. Λεπτομέρειες στην <a href="privacy">Πολιτική απορρήτου</a>.</p>
+<p class="muted en" style="margin-top:28px">Every phone with SIMA that receives a call for help can read it. To download the app or a map, and to see whether a newer release is out, your phone connects to this site. Details in the <a href="privacy#en">Privacy Policy</a>.</p>
+</div>
+</section>
+
+<section style="padding-top:0">
+<div class="wrap">
+<h2 class="el">Τι κάνει, και τι όχι</h2>
+<h2 class="en">What it does, and what it does not</h2>
+<div class="two">
+<div class="el"><h3>Κάνει</h3><ul><li>SOS με ένα παρατεταμένο πάτημα, με τη θέση σου αν θέλεις</li><li>Περνά σήματα από κινητό σε κινητό, με Bluetooth ή κοινό Wi-Fi</li><li>Όροφος, άτομα, ήχος και φακός, «ζεστό-κρύο»</li><li>Εθελοντές κοντά σου απαντούν «Έρχομαι»</li><li>SMS στους ανθρώπους που διάλεξες</li><li>Χάρτης της Ελλάδας χωρίς ίντερνετ</li><li>Λειτουργία άσκησης για δοκιμές</li></ul></div>
+<div class="el no"><h3>Δεν κάνει</h3><ul><li>Δεν ειδοποιεί αρχές ή υπηρεσίες</li><li>Δεν φτάνει μακριά χωρίς κινητά με SIMA ενδιάμεσα</li><li>Δεν μπορεί να υποσχεθεί ότι κάποιος θα δει το σήμα</li><li>Δεν κρύβει ένα δημόσιο SOS από άλλους με SIMA</li><li>Δεν υπάρχει ακόμα για iPhone</li></ul></div>
+<div class="en"><h3>It does</h3><ul><li>SOS with one long press, with your location if you want</li><li>Passes signals from phone to phone, over Bluetooth or shared Wi-Fi</li><li>Floor, number of people, sound and light, “hot and cold”</li><li>Volunteers near you answer “I am coming”</li><li>SMS to the people you chose</li><li>A map of Greece without internet</li><li>Exercise mode for trying it out</li></ul></div>
+<div class="en no"><h3>It does not</h3><ul><li>Alert authorities or services</li><li>Reach far without phones with SIMA in between</li><li>Promise that somebody sees the signal</li><li>Hide a public SOS from others with SIMA</li><li>Run on iPhone yet</li></ul></div>
+</div>
+</div>
+</section>
+
+<section style="padding-top:0">
+<div class="wrap">
+<div class="two" style="margin-top:0">
+<div class="el"><h3>Εγκατάσταση</h3><ol><li>Πάτα «Κατέβασέ τη για Android» και άνοιξε το αρχείο.</li><li>Αν το κινητό ρωτήσει, επίτρεψε την εγκατάσταση από τον browser. Μετά μπορείς να το κλείσεις ξανά.</li><li>Άνοιξε τη SIMA και επίτρεψε Bluetooth, τοποθεσία και ειδοποιήσεις.</li></ol></div>
+<div class="el"><h3>Δοκίμασέ τη με δύο κινητά</h3><ol><li>Βάλε τη SIMA και στα δύο. Η λειτουργία άσκησης είναι ήδη ανοιχτή.</li><li>Βάλε και τα δύο σε λειτουργία πτήσης και άνοιξε μόνο το Bluetooth.</li><li>Στο πρώτο, κράτα πατημένο το SOS. Το δεύτερο πρέπει να σε ειδοποιήσει σε λίγα δευτερόλεπτα.</li><li>Ξαναδοκίμασε με κλειστή οθόνη, από άλλο δωμάτιο και πιο μακριά. Γράψε μοντέλα, απόσταση και χρόνο και στείλ' τα στο <a href="mailto:info@blacktree.app">info@blacktree.app</a>.</li></ol></div>
+<div class="en"><h3>Installation</h3><ol><li>Tap “Download for Android” and open the file.</li><li>If your phone asks, allow installation from your browser. You can turn it off again afterwards.</li><li>Open SIMA and allow Bluetooth, location and notifications.</li></ol></div>
+<div class="en"><h3>Try it with two phones</h3><ol><li>Install SIMA on both. Exercise mode is already on.</li><li>Put both in flight mode and turn on Bluetooth only.</li><li>On the first, hold SOS. The second should alert you within seconds.</li><li>Try again with the screen off, from another room and further away. Note the models, distance and time, and send them to <a href="mailto:info@blacktree.app">info@blacktree.app</a>.</li></ol></div>
+</div>
+</div>
+</section>
+
+<section id="faq" style="padding-top:0">
+<div class="wrap">
+<h2 class="el">Ερωτήσεις</h2>
+<h2 class="en">Questions</h2>
+<div class="faq el">
+<details><summary>Χρειάζεται ίντερνετ ή σήμα κινητής;</summary><p>Όχι για το σήμα βοήθειας: πηγαίνει με Bluetooth από κινητό σε κινητό. Ίντερνετ χρειάζεται μόνο για να κατεβάσεις την εφαρμογή και λεπτομερείς χάρτες. Τα SMS στους δικούς σου θέλουν έστω λίγο σήμα κινητής.</p></details>
+<details><summary>Πόσο μακριά φτάνει;</summary><p>Ανάμεσα σε δύο κινητά, συνήθως μερικές δεκάδες μέτρα, λιγότερο μέσα από τοίχους και ορόφους. Πιο μακριά φτάνει μόνο αν υπάρχουν ενδιάμεσα κινητά με SIMA. Γι' αυτό μετράει να την έχουν πολλοί σε μια γειτονιά.</p></details>
+<details><summary>Θα μου τελειώσει η μπαταρία;</summary><p>Η SIMA ακούει για σήματα στο παρασκήνιο με Bluetooth χαμηλής κατανάλωσης. Η πραγματική κατανάλωση δεν έχει μετρηθεί ακόμα σε πραγματικά κινητά· είναι από τα πρώτα που θα δοκιμάσουμε. Μπορείς να σταματήσεις τη συμμετοχή στο δίκτυο από τις ρυθμίσεις.</p></details>
+<details><summary>Ποιος βλέπει το σήμα μου;</summary><p>Κάθε κινητό με SIMA που το λαμβάνει: τι συμβαίνει, πότε, και τη θέση αν τη στείλεις. Ποτέ όνομα ή τηλέφωνο. Σε προσωπικό κίνδυνο οι γύρω βλέπουν μόνο απλό SOS, και η διακριτική λειτουργία από προεπιλογή δεν στέλνει καθόλου σε κοντινά κινητά.</p></details>
+<details><summary>Κι αν κάποιος στείλει ψεύτικο σήμα;</summary><p>Ο αποστολέας μπορεί να το ακυρώσει με «Στάλθηκε κατά λάθος», και τα σήματα λήγουν μόνα τους μετά από λίγες ώρες. Η κατάχρηση απαγορεύεται από τους <a href="terms">Όρους χρήσης</a>. Για δοκιμές υπάρχει η λειτουργία άσκησης.</p></details>
+<details><summary>Υπάρχει για iPhone;</summary><p>Όχι ακόμα. Ο κώδικας για iPhone έχει ξεκινήσει, αλλά δεν έχει χτιστεί και δοκιμαστεί.</p></details>
+<details><summary>Ποιος τη φτιάχνει; Κοστίζει;</summary><p>Τη φτιάχνει η BlackTree Software στην Ελλάδα. Είναι δωρεάν, χωρίς διαφημίσεις και χωρίς αγορές μέσα στην εφαρμογή. Δεν συνεργάζεται με καμία δημόσια υπηρεσία.</p></details>
+</div>
+<div class="faq en">
+<details><summary>Does it need internet or mobile signal?</summary><p>Not for the call for help: it travels over Bluetooth from phone to phone. Internet is only needed to download the app and detailed maps. SMS to your people needs at least a little mobile signal.</p></details>
+<details><summary>How far does it reach?</summary><p>Between two phones, usually a few tens of metres, less through walls and floors. It reaches further only with phones running SIMA in between. That is why it matters that many people in a neighbourhood have it.</p></details>
+<details><summary>Will it drain my battery?</summary><p>SIMA listens for signals in the background with Bluetooth Low Energy. Real consumption has not been measured on real phones yet; it is among the first things we will test. You can stop taking part in the network in the settings.</p></details>
+<details><summary>Who sees my signal?</summary><p>Every phone with SIMA that receives it: what is happening, when, and the location if you send it. Never a name or phone number. In personal danger nearby phones see only a plain SOS, and discreet mode sends nothing to nearby phones by default.</p></details>
+<details><summary>What if someone sends a fake signal?</summary><p>The sender can cancel it with “Sent by mistake”, and signals expire by themselves after a few hours. Misuse is forbidden by the <a href="terms#en">Terms of Use</a>. For trying it out there is exercise mode.</p></details>
+<details><summary>Is it on iPhone?</summary><p>Not yet. The iPhone code has been started but not built or tested.</p></details>
+<details><summary>Who makes it? Does it cost anything?</summary><p>BlackTree Software in Greece makes it. It is free, with no ads and no in-app purchases. It is not affiliated with any public service.</p></details>
+</div>
+</div>
+</section>
+
+<section class="final" style="padding-top:0">
+<div class="wrap">
+<h2 class="el">Βάλ' τη τώρα, πριν τη χρειαστείς</h2>
+<h2 class="en">Install it now, before you need it</h2>
+<p class="lead el">Δουλεύει μόνο αν την έχουν κι άλλοι γύρω σου. Στείλε τη σελίδα σε γείτονες, οικογένεια και τον σύλλογό σου.</p>
+<p class="lead en">It only works if others around you have it. Send this page to neighbours, family and your local association.</p>
+<div class="cta">
+<a class="btn" href="sima.apk" download><span class="el">Κατέβασέ τη για Android</span><span class="en">Download for Android</span></a>
+<button class="btn ghost" id="share" type="button"><span class="el">Στείλε τη σελίδα</span><span class="en">Share this page</span></button>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<div class="row el"><a href="privacy">Πολιτική απορρήτου</a><a href="terms">Όροι χρήσης</a><a href="/">BlackTree Software</a><a href="mailto:info@blacktree.app">info@blacktree.app</a></div>
+<div class="row en"><a href="privacy#en">Privacy Policy</a><a href="terms#en">Terms of Use</a><a href="/">BlackTree Software</a><a href="mailto:info@blacktree.app">info@blacktree.app</a></div>
+<div class="fine el"><p>Χάρτες: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, μέσω Protomaps. Η SIMA δεν συνδέεται με το 112, την Πολιτική Προστασία ή την Ελληνική Αστυνομία.</p><p>Έλεγχος αρχείου, SHA-256: <code>@SHA@</code></p></div>
+<div class="fine en"><p>Maps: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, via Protomaps. SIMA is not affiliated with 112, Civil Protection or the Hellenic Police.</p><p>File check, SHA-256: <code>@SHA@</code></p></div>
+</div>
+</footer>
+<script>
+const b=document.body,t=document.getElementById('lang');
+function set(l){b.dataset.l=l;document.documentElement.lang=l;t.textContent=l==='el'?'English':'Ελληνικά'}
+set(location.hash==='#en'||(!location.hash&&!/^el/i.test(navigator.language||'el'))?'en':'el');
+t.onclick=()=>set(b.dataset.l==='el'?'en':'el');
+document.getElementById('share').onclick=async()=>{const u='https://blacktree.app/sima';try{if(navigator.share){await navigator.share({title:'SIMA',url:u});return}await navigator.clipboard.writeText(u);alert(b.dataset.l==='el'?'Ο σύνδεσμος αντιγράφηκε':'Link copied')}catch(e){}};
+</script>
+</body>
+</html>

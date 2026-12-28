@@ -1,0 +1,16 @@
+.gradle/
+build/
+local.properties
+*.apk
+*.aab
+*.jks
+keystore.properties
+.kotlin/
+*.pmtiles
+!app/src/main/assets/greece.pmtiles
+
+site/landing/
+site/maps/
+.vercel/
+
+.claude/

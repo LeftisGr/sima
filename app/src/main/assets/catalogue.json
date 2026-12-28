@@ -1,0 +1,202 @@
+{
+ "format": 1,
+ "built": "2026-12-21",
+ "attribution": "© OpenStreetMap contributors, Protomaps",
+ "regions": [
+  {
+   "id": "western-macedonia",
+   "el": "Δυτική Μακεδονία",
+   "en": "Western Macedonia",
+   "bbox": [
+    20.9,
+    39.85,
+    22.35,
+    41.1
+   ],
+   "version": 20261221,
+   "file": "western-macedonia-20261221.pmtiles",
+   "size": 24732854,
+   "sha256": "647dbad4c2144dc3b687e9efe1c0f8a3d583c951e617fd9f87740d1b3607dd52"
+  },
+  {
+   "id": "central-macedonia",
+   "el": "Κεντρική Μακεδονία",
+   "en": "Central Macedonia",
+   "bbox": [
+    21.7,
+    39.85,
+    24.5,
+    41.45
+   ],
+   "version": 20261221,
+   "file": "central-macedonia-20261221.pmtiles",
+   "size": 54138396,
+   "sha256": "a62c6c969182692b7802908c0ade2e163f83b35e40ea12759cb48f759ab9cf57"
+  },
+  {
+   "id": "eastern-macedonia-thrace",
+   "el": "Ανατολική Μακεδονία και Θράκη",
+   "en": "Eastern Macedonia and Thrace",
+   "bbox": [
+    23.6,
+    40.35,
+    26.7,
+    41.8
+   ],
+   "version": 20261221,
+   "file": "eastern-macedonia-thrace-20261221.pmtiles",
+   "size": 46303416,
+   "sha256": "a86e23f28c836e610bb42ec011887f374b9b3f4b5923110f71a58a1e6eba49b9"
+  },
+  {
+   "id": "epirus",
+   "el": "Ήπειρος",
+   "en": "Epirus",
+   "bbox": [
+    19.95,
+    38.9,
+    21.45,
+    40.4
+   ],
+   "version": 20261221,
+   "file": "epirus-20261221.pmtiles",
+   "size": 26843421,
+   "sha256": "ffabb06f90a8a7be406247257f73def7c8903c9ebeb08df4f0fe2d8df7991df0"
+  },
+  {
+   "id": "thessaly",
+   "el": "Θεσσαλία",
+   "en": "Thessaly",
+   "bbox": [
+    21.1,
+    38.85,
+    24.35,
+    40.2
+   ],
+   "version": 20261221,
+   "file": "thessaly-20261221.pmtiles",
+   "size": 43151459,
+   "sha256": "2670be76c2c54eb5e27c494a377577775c8df971d1c8a515494356bfbd3f42cf"
+  },
+  {
+   "id": "central-greece",
+   "el": "Στερεά Ελλάδα",
+   "en": "Central Greece",
+   "bbox": [
+    21.35,
+    37.9,
+    24.75,
+    39.3
+   ],
+   "version": 20261221,
+   "file": "central-greece-20261221.pmtiles",
+   "size": 65544975,
+   "sha256": "d11c8e50ab197e3d44674e22a4743919132123ee81be300a333deec0394d3df5"
+  },
+  {
+   "id": "western-greece",
+   "el": "Δυτική Ελλάδα",
+   "en": "Western Greece",
+   "bbox": [
+    20.7,
+    37.3,
+    22.3,
+    39.1
+   ],
+   "version": 20261221,
+   "file": "western-greece-20261221.pmtiles",
+   "size": 41611685,
+   "sha256": "3ed29ab04ca1153963d9d01a4a70d7cdc30cd98d3549540f27df696d43d85171"
+  },
+  {
+   "id": "attica",
+   "el": "Αττική",
+   "en": "Attica",
+   "bbox": [
+    22.85,
+    35.8,
+    24.2,
+    38.4
+   ],
+   "version": 20261221,
+   "file": "attica-20261221.pmtiles",
+   "size": 30487583,
+   "sha256": "8a2666598143e434970095974a85c2895d752cf7337d00877f43e14624dc54e1"
+  },
+  {
+   "id": "peloponnese",
+   "el": "Πελοπόννησος",
+   "en": "Peloponnese",
+   "bbox": [
+    21.3,
+    36.35,
+    23.6,
+    38.1
+   ],
+   "version": 20261221,
+   "file": "peloponnese-20261221.pmtiles",
+   "size": 42211606,
+   "sha256": "1fb7002ef43274ee6378d5412d55e0cea5393a1b8193b3e536b327f96d0d21c5"
+  },
+  {
+   "id": "crete",
+   "el": "Κρήτη",
+   "en": "Crete",
+   "bbox": [
+    23.4,
+    34.75,
+    26.4,
+    35.75
+   ],
+   "version": 20261221,
+   "file": "crete-20261221.pmtiles",
+   "size": 19279889,
+   "sha256": "b78499b0dcd1b6499d619512d7f421056aefbf5e3fe650392b9b920bbe487941"
+  },
+  {
+   "id": "north-aegean",
+   "el": "Βόρειο Αιγαίο",
+   "en": "North Aegean",
+   "bbox": [
+    24.7,
+    37.45,
+    27.2,
+    40.1
+   ],
+   "version": 20261221,
+   "file": "north-aegean-20261221.pmtiles",
+   "size": 30638266,
+   "sha256": "b7b8880b6b1c83f89a41d59237d815665177e816de5e08a627d4e26b0e39e032"
+  },
+  {
+   "id": "south-aegean",
+   "el": "Νότιο Αιγαίο",
+   "en": "South Aegean",
+   "bbox": [
+    24.2,
+    35.3,
+    29.7,
+    37.6
+   ],
+   "version": 20261221,
+   "file": "south-aegean-20261221.pmtiles",
+   "size": 39197275,
+   "sha256": "e6fd6c57a30b90906a417f82a76703391280b86ae277caf54f248fd9c94f3837"
+  },
+  {
+   "id": "ionian",
+   "el": "Ιόνια Νησιά",
+   "en": "Ionian Islands",
+   "bbox": [
+    19.3,
+    37.6,
+    21.0,
+    39.95
+   ],
+   "version": 20261221,
+   "file": "ionian-20261221.pmtiles",
+   "size": 21271950,
+   "sha256": "8752ddce3ebada22aebd9384bfb83a01bcc9724d11be5b226349db78a975ce5d"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+<resources>
+    <color name="window">#F7F5F1</color>
+    <color name="sos">#C62828</color>
+    <color name="calc">#2A2E32</color>
+    <style name="Theme.Sima" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window</item>
+    </style>
+</resources>

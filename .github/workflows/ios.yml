@@ -1,0 +1,15 @@
+# Compiles the iPhone code and runs its tests on GitHub's Macs. Does not sign or publish anything.
+name: iOS check
+on: [push, workflow_dispatch]
+jobs:
+  ios:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Core tests, including the Kotlin vectors and beacon bytes
+        run: cd ios/SimaCore && swift test
+      - name: App builds for the simulator
+        run: |
+          brew install xcodegen
+          cd ios && xcodegen generate
+          xcodebuild -project Sima.xcodeproj -scheme Sima -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build

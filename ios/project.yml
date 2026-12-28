@@ -1,0 +1,60 @@
+# XcodeGen: `xcodegen generate` (on a Mac, or on GitHub's Macs, see .github/workflows) makes Sima.xcodeproj.
+# The map and its fonts are the Android app's own files, so the two apps always ship the same map.
+name: Sima
+options:
+  bundleIdPrefix: app.blacktree
+  deploymentTarget: { iOS: "17.0" }
+  developmentLanguage: el
+packages:
+  SimaCore: { path: SimaCore }
+  MapLibre:
+    url: https://github.com/maplibre/maplibre-gl-native-distribution
+    from: "6.8.0"
+targets:
+  Sima:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: ../app/src/main/assets/greece.pmtiles
+        buildPhase: resources
+      - path: ../app/src/main/assets/glyphs
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - package: SimaCore
+      - package: MapLibre
+    entitlements:
+      path: App/Sima.entitlements
+      properties:
+        com.apple.developer.usernotifications.time-sensitive: true
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: SIMA
+        CFBundleDevelopmentRegion: el
+        CFBundleLocalizations: [el, en]
+        ITSAppUsesNonExemptEncryption: false
+        LSApplicationQueriesSchemes: [tel, sms]
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIRequiresFullScreen: true
+        # bluetooth-*: relay while in a pocket. location: only while the person's own call for help is open.
+        UIBackgroundModes: [bluetooth-central, bluetooth-peripheral, location]
+        NSBluetoothAlwaysUsageDescription: "Η SIMA στέλνει και λαμβάνει σήματα βοήθειας από κοντινά κινητά με Bluetooth, χωρίς ίντερνετ. / SIMA sends and receives calls for help with nearby phones over Bluetooth, without internet."
+        NSLocationWhenInUseUsageDescription: "Για να δουν πού είσαι όταν ζητάς βοήθεια, και πόσο μακριά είναι όποιος ζητά. Στέλνεται μόνο μαζί με σήμα. / So people see where you are when you ask for help, and how far away whoever asks is. Sent only with a signal."
+        NSLocationTemporaryUsageDescriptionDictionary:
+          sos: "Με ακριβή θέση σε βρίσκουν πιο γρήγορα. Με «κατά προσέγγιση» η απόκλιση είναι μερικά χιλιόμετρα. / With precise location they find you faster. Approximate location is off by kilometres."
+        NSLocalNetworkUsageDescription: "Για να ανταλλάσσει σήματα με κινητά στο ίδιο Wi-Fi, χωρίς ίντερνετ. / To swap signals with phones on the same Wi-Fi, without internet."
+        NSBonjourServices: [_sima._tcp]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.blacktree.sima
+        MARKETING_VERSION: 0.1.7
+        CURRENT_PROJECT_VERSION: 8
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.9"
+        CODE_SIGN_STYLE: Automatic
+        # Set by the release workflow from the DEVELOPMENT_TEAM secret, or in Xcode.
+        DEVELOPMENT_TEAM: ""
