@@ -33,8 +33,8 @@ final class SimaCoreTests: XCTestCase {
     func testChainOfFivePhones() throws {
         let phones = (0..<5).map { _ in RelayNode() }
         let sos = try phones[0].create(.incident, .trapped, now: now,
-                                       position: Position(lat: 40.3, lon: 21.79, accuracyM: 8, time: now))
-        XCTAssertEqual(sos.raw.count, 134)
+                                       position: Position(lat: 40.3, lon: 21.79, accuracyM: 8, time: now), people: 3)
+        XCTAssertEqual(sos.raw.count, 134, "same size as the SOS with position and people in CoreTest.kt")
         for i in 0..<4 { exchange(phones[i], phones[i + 1]) }
         XCTAssertEqual(phones[4].incidents(now).first?.hop, 4)
         XCTAssertEqual(try phones[0].cancel(sos.id, .resolved, now: now + 60)?.type, .cancel)
