@@ -1,6 +1,9 @@
 import Foundation
 import SimaCore
 
+/// The Objective-C runtime also has a type called Category; inside the app it always means the kind of call.
+typealias Category = SimaCore.Category
+
 /// Greek and English, side by side in the code as in the Android app (Lang.kt), so the two never drift apart.
 enum Lang {
     /// nil follows the phone.
