@@ -7,7 +7,9 @@
 
 Οι Mac του GitHub χτίζουν, υπογράφουν και ανεβάζουν την εφαρμογή στο TestFlight. Ρυθμίζεται μία φορά:
 
-1. **Αποθετήριο στο GitHub**: ιδιωτικό, με όλο τον φάκελο της SIMA. Τα λεπτά Mac σε ιδιωτικό αποθετήριο είναι
+1. **Αποθετήριο στο GitHub**: υπάρχει, `github.com/LeftisGr/sima`, ιδιωτικό. Στις 28 Δεκ. το GitHub αρνήθηκε να
+   τρέξει το χτίσιμο: «recent account payments have failed or your spending limit needs to be increased». Χρειάζεται
+   διόρθωση στο github.com → Settings → Billing and plans, ή δημόσιο αποθετήριο (εκεί τα λεπτά είναι δωρεάν). Τα λεπτά Mac σε ιδιωτικό αποθετήριο είναι
    περιορισμένα (περίπου 200 τον μήνα στο δωρεάν πρόγραμμα· ένα χτίσιμο θέλει 10 με 15).
 2. **App Store Connect → Users and Access → Integrations → App Store Connect API → Team Keys → +**. Όνομα «GitHub»,
    ρόλος **App Manager**. Κατέβασε το αρχείο `.p8`: κατεβαίνει **μόνο μία φορά**. Σημείωσε το **Key ID** και το
