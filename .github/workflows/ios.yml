@@ -4,6 +4,7 @@ on: [push, workflow_dispatch]
 jobs:
   ios:
     runs-on: macos-15
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - name: Core tests, including the Kotlin vectors and beacon bytes

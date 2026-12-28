@@ -1,0 +1,11 @@
+# Runs the shared SIMA core tests (wire format, signatures, beacon, relay) on Linux. Quick and always available.
+name: Core on Linux
+on: [push, workflow_dispatch]
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    container: swift:6.0
+    steps:
+      - uses: actions/checkout@v4
+      - name: Core tests
+        run: cd ios/SimaCore && swift test
